@@ -1,15 +1,71 @@
-// constants/testIds/ — central registry of data-testid values used by the
-// end-to-end testing agent (qabot) to locate and interact with UI elements
-// during automated tests. UI without testids cannot be automatically verified.
-//
-// Structure: each feature lives in its own file (auth.js, cart.js, ...) and
-// is re-exported from here, so consumers can do a single import like
-// `import { LOGIN, CART } from '@/constants/testIds'` (or relative).
-//
-// Adding a new feature:
-//   1. Create constants/testIds/<feature>.js
-//   2. Export named objects (e.g. `export const PROFILE = { ... }`)
-//   3. Re-export here: `export * from './<feature>';`
+// Centralised data-testid registry
+export const NAV = {
+  logo: "nav-logo",
+  menuLink: "nav-menu-link",
+  aboutLink: "nav-about-link",
+  howLink: "nav-how-link",
+  contactLink: "nav-contact-link",
+  callBtn: "nav-call-btn",
+  orderBtn: "nav-order-btn",
+  mobileToggle: "nav-mobile-toggle",
+  adminLink: "nav-admin-link",
+};
 
-export * from './auth';
-export * from './home';
+export const HERO = {
+  root: "hero-root",
+  ctaOrder: "hero-cta-order",
+  ctaCall: "hero-cta-call",
+  ctaWhatsapp: "hero-cta-whatsapp",
+};
+
+export const MENU = {
+  section: "menu-section",
+  card: (id) => `menu-card-${id}`,
+  orderBtn: (id) => `menu-order-${id}`,
+};
+
+export const FORM = {
+  root: "order-form",
+  name: "order-input-name",
+  phone: "order-input-phone",
+  plates: "order-input-plates",
+  date: "order-input-date",
+  time: "order-input-time",
+  address: "order-input-address",
+  item: "order-input-item",
+  notes: "order-input-notes",
+  submit: "order-submit",
+};
+
+export const HOW = {
+  section: "how-section",
+  step: (n) => `how-step-${n}`,
+};
+
+export const ABOUT = {
+  section: "about-section",
+};
+
+export const TESTI = {
+  section: "testi-section",
+  card: (i) => `testi-card-${i}`,
+};
+
+export const FOOTER = {
+  root: "footer",
+  callLink: "footer-call",
+  whatsapp: "footer-whatsapp",
+  adminLink: "footer-admin",
+};
+
+export const ADMIN = {
+  page: "admin-page",
+  refresh: "admin-refresh",
+  statTotal: "admin-stat-total",
+  statNew: "admin-stat-new",
+  statPlates: "admin-stat-plates",
+  statCompleted: "admin-stat-completed",
+  row: (id) => `admin-row-${id}`,
+  statusSelect: (id) => `admin-status-${id}`,
+  emptyState: "admin-empty",
+};
